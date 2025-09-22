@@ -31,20 +31,17 @@ RST::RST()
     m_bStopTrackingOnDisconnect = true;
     
     m_commandDelayTimer.Reset();
-    
+
 #ifdef PLUGIN_DEBUG
-#if defined(SB_WIN_BUILD)
-    m_sLogfilePath = getenv("HOMEDRIVE");
-    m_sLogfilePath += getenv("HOMEPATH");
-    m_sLogfilePath += "\\RSTLog.txt";
-#elif defined(SB_LINUX_BUILD)
-    m_sLogfilePath = getenv("HOME");
-    m_sLogfilePath += "/RSTLog.txt";
-#elif defined(SB_MAC_BUILD)
-    m_sLogfilePath = getenv("HOME");
-    m_sLogfilePath += "/RSTLog.txt";
+#if defined(WIN32)
+	m_sLogfilePath = getenv("HOMEDRIVE");
+	m_sLogfilePath += getenv("HOMEPATH");
+	m_sLogfilePath += "\\RSTLog.txt";
+#else
+	m_sLogfilePath = getenv("HOME");
+	m_sLogfilePath += "/RSTLog.txt";
 #endif
-    m_sLogFile.open(m_sLogfilePath, std::ios::out |std::ios::trunc);
+	m_sLogFile.open(m_sLogfilePath, std::ios::out |std::ios::trunc);
 #endif
 
 #if defined PLUGIN_DEBUG && PLUGIN_DEBUG >= 2
@@ -1754,9 +1751,9 @@ int RST::setSiteData(double dLongitude, double dLatitute, double dTimeZone)
 
     ssTimeZone << cSign << std::setfill('0') << std::setw(2) << dTimeZoneNew;
 
-    sLong.assign(sLong);
+    //sLong.assign(sLong);
 
-    sLat.assign(sLat);
+    //sLat.assign(sLat);
 
 #if defined PLUGIN_DEBUG && PLUGIN_DEBUG >= 2
     m_sLogFile << "["<<getTimeStamp()<<"]"<< " [setSiteData] sLong      : " << sLong << std::endl;
