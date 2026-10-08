@@ -1031,7 +1031,7 @@ int RST::getSpeed(const int nSpeedId, int &nSpeed)
     return nErr;
 }
 
-int RST::setGuideSpeed(const double dSpeed)
+int RST::setGuideSpeed(const float dSpeed)
 {
     int nErr = PLUGIN_OK;
     std::stringstream ssTmp;
@@ -1047,7 +1047,7 @@ int RST::setGuideSpeed(const double dSpeed)
     return nErr;
 }
 
-int RST::getGuideSpeed(double &dSpeed)
+int RST::getGuideSpeed(float &dSpeed)
 {
     int nErr = PLUGIN_OK;
     std::string sResp;

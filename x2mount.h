@@ -37,6 +37,7 @@
 #define CHILD_KEY_SYNC_TIME "SyncTime"
 #define CHILD_KEY_PARK_POS  "ParkPos"
 #define CHILD_KEY_STOP_TRK  "StopTrackingOnDisconnect"
+#define CHILD_KEY_GUIDE_RATE "GuideRate"
 
 #define MAX_PORT_NAME_SIZE 120
 
@@ -230,9 +231,11 @@ private:
     char m_PortName[MAX_PORT_NAME_SIZE];
 	
 	int m_CurrentRateIndex;
+	int m_GuideRateIndex;
 
     void portNameOnToCharPtr(char* pszPort, const unsigned int& nMaxSize) const;
-	
+	std::vector<float>    guideRates = {0.25, 0.5, 1.0};
+
 };
 
 #endif // __X2_MOUNT_RST__

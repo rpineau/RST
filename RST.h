@@ -74,10 +74,10 @@ public:
     int setSpeed(const int nSpeedId, const int nSpeed);
     int getSpeed(const int nSpeedId, int &nSpeed);
 
-    int setGuideSpeed(const double dSpeed);
-    int getGuideSpeed(double &dSpeed);
+    int setGuideSpeed(const float dSpeed);
+    int getGuideSpeed(float &dSpeed);
 
-    void setParkPosition(int nParkPos);
+	void setParkPosition(int nParkPos);
     int gotoPark(double dAlt, double dAz);
     int getAtPark(bool &bParked);
     int unPark();

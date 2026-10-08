@@ -34,11 +34,11 @@ X2Mount::X2Mount(const char* pszDriverSelection,
     m_CurrentRateIndex = 0;
 
 	// Read the current stored values for the settings
-	if (m_pIniUtil)
-	{
+	if (m_pIniUtil) {
         m_bSyncOnConnect = (m_pIniUtil->readInt(PARENT_KEY, CHILD_KEY_SYNC_TIME, 0) == 0 ? false : true);
         m_nParkingPosition = m_pIniUtil->readInt(PARENT_KEY, CHILD_KEY_PARK_POS, 1);
         m_bStopTrackingOnDisconnect = (m_pIniUtil->readInt(PARENT_KEY, CHILD_KEY_STOP_TRK, 1) == 0 ? false : true);
+		m_GuideRateIndex = m_pIniUtil->readInt(PARENT_KEY, CHILD_KEY_GUIDE_RATE, 2); // 2 is guide speed 1x
 	}
 
     mRST.setSyncLocationDataConnect(m_bSyncOnConnect);
@@ -191,7 +191,6 @@ int X2Mount::execModalSettingsDialog(void)
     std::string sLatitude;
     std::string sTimeZone;
     double dVolts;
-
 	if (NULL == ui) return ERR_POINTER;
 	
 	if ((nErr = ui->loadUserInterface("RST.ui", deviceType(), m_nPrivateMulitInstanceIndex)))
@@ -238,6 +237,9 @@ int X2Mount::execModalSettingsDialog(void)
     dx->setChecked("checkBox", (m_bSyncOnConnect?1:0));
     dx->setChecked("checkBox_2", (m_bStopTrackingOnDisconnect?1:0));
 
+	dx->setEnabled("comboBox_2", true);
+	dx->setCurrentIndex("comboBox_2", m_GuideRateIndex);
+
     //Display the user interface
 	if ((nErr = ui->exec(bPressedOK)))
 		return nErr;
@@ -252,6 +254,11 @@ int X2Mount::execModalSettingsDialog(void)
         nErr |= m_pIniUtil->writeInt(PARENT_KEY, CHILD_KEY_STOP_TRK, (m_bStopTrackingOnDisconnect?1:0));
         mRST.setParkPosition(m_nParkingPosition);
         mRST.setStopTrackingOnDisconnect(m_bStopTrackingOnDisconnect);
+		m_GuideRateIndex =  dx->currentIndex("comboBox_2");
+		m_pIniUtil->writeInt(PARENT_KEY, CHILD_KEY_GUIDE_RATE, m_GuideRateIndex);
+		if (guideRates.size() < m_GuideRateIndex) {
+			mRST.setGuideSpeed(guideRates[m_GuideRateIndex]);
+		}
 	}
 	return nErr;
 }
